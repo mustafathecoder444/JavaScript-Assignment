@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form with Eye Icon Inside Password Input</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+    }
+
+     .FormBox{
+        width: 300px;
+    }
+
+    .inputbox {
+        position: relative;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .inputbox input {
+        width: 100%;
+        padding: 12px 40px 12px 12px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .inputbox i {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        font-size: 18px;
+        color: #555;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="FormBox">
+    <div class="inputbox">
+        <input type="text" placeholder="Enter Your Name">
+    </div>
+    <div class="inputbox">
+        <input type="password" id="password" placeholder="Enter Your Password">
+        <i class="fa-solid fa-eye" id="eye" onclick="togglePassword()"></i>
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    let pass = document.getElementById("password");
+    let eye = document.getElementById("eye");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+        eye.classList.remove("fa-eye");
+        eye.classList.add("fa-eye-slash");
+    } else {
+        pass.type = "password";
+        eye.classList.remove("fa-eye-slash");
+        eye.classList.add("fa-eye");
+    }
+}
+</script>
+
+</body>
+</html>
+
+
